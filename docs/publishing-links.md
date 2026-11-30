@@ -38,6 +38,7 @@ Each **Link** block has:
 | **Custom logo** | Optional uploaded logo. **Overrides the Icon.** See below. |
 
 ### Built-in icons
+
 `LinkedIn, GitHub, Instagram, Email, Calendar / Booking, Blog / Book, Writing
 (Medium), Website, YouTube, Twitter, X, RSS, Coffee / Buy Me a Coffee, Generic link`.
 
@@ -63,6 +64,7 @@ Worked example: `https://ko-fi.com/agusgonzaleznic`.
 4. **Publish** and refresh (below).
 
 ### Why monochrome?
+
 Uploaded logos are painted as a **single-colour silhouette** so they match the
 other icons regardless of the file's own colours. That's why an SVG or a
 **transparent** PNG is required: an opaque image (like a JPEG) would render as a
@@ -77,7 +79,7 @@ add a per-link "keep original colour" toggle.
 selected and preview at `https://localhost:8080/preview/pages/links`; it renders
 your draft live as you type. Start the dev server first:
 
-```
+```sh
 ~/bin/op-sa run --env-file="$HOME/.env" --no-masking -- env VITE_HTTPS=true npm run dev
 ```
 

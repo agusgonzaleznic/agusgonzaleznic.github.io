@@ -5,7 +5,7 @@ automated vs. what you do by hand.
 
 ## TL;DR
 
-```
+```text
 1. Write the article (Markdown or HTML).
 2. Import it:   ~/bin/op-sa run --env-file="$HOME/.env" --no-masking -- node scripts/new-post.mjs my-post.md
 3. Review it in Storyblok, fill the translation cache (DE/ES/FR/IT/PT) via a PR, then publish through the gate:
@@ -89,7 +89,7 @@ tags:                         # comma-separated; empty = auto-suggested
 
 ## Step 2: Import
 
-```
+```sh
 ~/bin/op-sa run --env-file="$HOME/.env" --no-masking -- node scripts/new-post.mjs my-post.md
 ```
 
@@ -115,7 +115,7 @@ translations of a new or edited story reach the cache first (a local
 `fetch-blog` / `fetch-pages` run with the keys, merged as a PR), and the publish
 goes through the gate from a clean checkout of main:
 
-```
+```sh
 ~/bin/op-sa run --env-file ~/.env -- node scripts/publish-storyblok.mjs blog/my-post
 ```
 
@@ -134,7 +134,7 @@ Want to see the draft in the real site layout *before* publishing? The build
 only reads `STORYBLOK_PUBLIC_TOKEN`, and `~/.env` wires that to the
 published-only prod token, so point it at the preview token explicitly:
 
-```
+```sh
 ~/bin/op-sa run --env-file="$HOME/.env" --no-masking -- sh -c \
   'STORYBLOK_PUBLIC_TOKEN=$STORYBLOK_PREVIEW_TOKEN STORYBLOK_VERSION=draft npm run build'
 ```
@@ -145,7 +145,7 @@ remaining strings were translated by Claude directly instead of DeepL.
 
 ## Step 4: Review translations (local, no PRs)
 
-```
+```sh
 ~/bin/op-sa run --env-file="$HOME/.env" --no-masking -- node scripts/review-translations.mjs
 #   --all              review all five locales (default: DE/ES)
 #   --domain blog      only blog posts (default loads pages + blog + UI strings)
@@ -167,7 +167,7 @@ Then commit and push (signed). Note the three paths; `content/` alone misses
 UI-string edits, and the app also updates the *tracked* translation cache when
 it machine-translates a missing pair:
 
-```
+```sh
 git add content/ src/i18n/catalogs/ scripts/.i18n-cache.json && git commit -S -m "i18n: review <post> DE/ES" && git push
 ```
 

@@ -11,7 +11,7 @@ full rationale.
 
 ## System map
 
-```
+```text
                         ┌────────────────────────────────────────────┐
  Browser ──────────────▶│ CloudFront distribution (agusgonzaleznic.com)│
                         │  ├─ default ──▶ GitHub Pages (static dist/) │
@@ -224,7 +224,8 @@ Full rationale in `terraform/ses.tf` and `terraform/dns.tf`.
 
 ## CI/CD
 
-Three workflows, all with SHA-pinned actions and `persist-credentials: false`:
+The three workflows that build, deploy and apply, all with SHA-pinned actions and
+`persist-credentials: false` (the README's table lists every workflow):
 
 - **`ci.yml`: skip-job/required-check pattern.** The workflow always runs (no
   top-level paths filter); a cheap `changes` job decides whether the site can be
