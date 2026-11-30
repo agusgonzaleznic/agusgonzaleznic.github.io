@@ -301,8 +301,8 @@ it.
 
 ## 🚀 Deployment and CI
 
-Every third-party action and reusable workflow is pinned by commit SHA. The reusable build and
-deploy workflows come from
+Every third-party action and reusable workflow is pinned by commit SHA. The reusable build, deploy
+and Markdown lint workflows come from
 [github-reusable-workflows](https://github.com/agusgonzaleznic/github-reusable-workflows).
 
 | Workflow | Runs on | What it does |
@@ -311,6 +311,7 @@ deploy workflows come from
 | `deploy.yml` | Every push to `main` except one that changes only Terraform, Markdown, `ci.yml`, `terraform.yml`, `.env.example`, `.gitignore` or `LICENSE`, plus the Storyblok rebuild (a manual dispatch) | Plans translation without spending, builds all languages, deploys to GitHub Pages, then invalidates the CloudFront cache and waits for it to finish |
 | `terraform.yml` | Pull requests and pushes that touch `terraform/**` (Markdown excluded), and manually | Plans on pull requests with a comment, then applies behind gated environments. See [infrastructure](#infrastructure) |
 | `synthetic.yml` | 07:14 and 19:14 UTC daily, and manually | Probes the live site: `/` returns 200, `/api/contact` returns 405, a random path returns 404, `/de/` returns 200, `/blog/rss.xml` returns 200, and the TLS certificate has at least 30 days left |
+| `markdown-lint.yml` | Pull requests and pushes to `main` | Lints every Markdown file with the shared rules in github-reusable-workflows. Not a required check |
 
 > [!NOTE]
 > A change to Markdown alone doesn't redeploy the site. `deploy.yml` lists `**.md` in its
@@ -349,7 +350,7 @@ the plan needs secrets that Dependabot-triggered workflows can't read.
 
 ## 📁 Project structure
 
-```
+```text
 .
 ├── index.html               # Vite entry and static <head> (route-head markers, JSON-LD)
 ├── public/                  # self-hosted fonts, favicons, link-preview cards, robots.txt
