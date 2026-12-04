@@ -57,7 +57,7 @@ The reasoning behind these choices is in [`docs/architecture.md`](docs/architect
 | Call the CMS from the browser | The Storyblok token is build-time only. A build with any `VITE_STORYBLOK_*` variable set fails before it can reach the bundle |
 | Serve a 200 for an unknown path | Unknown paths get a real HTTP 404 from `dist/404.html`, so search engines never see soft 404s |
 | Load a third-party script at page load | Cloudflare Turnstile loads only when someone interacts with the contact form |
-| Request fonts from anywhere else | Inter and Playfair Display are self-hosted in `public/fonts/` with `font-display: optional` |
+| Request fonts from anywhere else | Inter and Playfair Display are self-hosted in `public/fonts/` with `font-display: swap` and metric-matched fallbacks |
 | Relay contact mail through a third party | The Lambda sends through SESv2 directly |
 | Hide that a translation is machine-made | Every translated article says it was machine translated until I've reviewed it; a reviewed article is served as I wrote it |
 
