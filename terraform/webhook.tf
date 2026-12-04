@@ -102,8 +102,16 @@ resource "aws_lambda_function" "webhook" {
   runtime       = "nodejs22.x"
   handler       = "index.handler"
   architectures = ["arm64"]
-  memory_size   = 128
-  timeout       = 10
+
+  # 512, not 128, for the same reason as the contact function (contact.tf):
+  # memory buys CPU here, not footprint. The SSM client is imported inside the
+  # handler, and at 128 MB the two real publishes on 2026-11-26 took 9.1 s and
+  # 8.9 s of the 10 s timeout, using 113-114 MB of the 128 MB cap. A timeout
+  # here means Storyblok's publish succeeds but the rebuild may never be
+  # dispatched (the dispatch is the handler's last step), and no alarm watches
+  # this function. Do not lower without re-measuring a real publish.
+  memory_size = 512
+  timeout     = 10
 
   filename         = data.archive_file.webhook.output_path
   source_code_hash = data.archive_file.webhook.output_base64sha256
