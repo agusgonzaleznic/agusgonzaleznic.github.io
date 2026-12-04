@@ -3,6 +3,12 @@
 // Zero npm deps: global fetch + @aws-sdk/client-ssm (bundled in nodejs22.x).
 
 import { createHash, timingSafeEqual } from "node:crypto";
+import { logKeyExchange } from "./tls-kex.mjs";
+
+// Once per cold start, in Lambda only (never under node --test): which TLS key
+// exchange group this runtime negotiates with a server that supports the
+// hybrid. Each real call gets what its own server picks. See tls-kex.mjs.
+if (process.env.AWS_LAMBDA_FUNCTION_NAME) await logKeyExchange();
 
 const {
   GITHUB_REPO,

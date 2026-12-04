@@ -184,8 +184,8 @@ data "archive_file" "contact" {
   type        = "zip"
   source_dir  = "${path.module}/contact-lambda-src"
   output_path = "${path.module}/.terraform/contact.zip"
-  # Ship only the handler; the unit test never runs in Lambda.
-  excludes = ["index.test.mjs"]
+  # Ship only the handler and tls-kex.mjs; the unit tests never run in Lambda.
+  excludes = ["index.test.mjs", "tls-kex.test.mjs"]
 }
 
 resource "aws_lambda_function" "contact" {
@@ -247,6 +247,15 @@ resource "aws_lambda_function" "contact" {
       # configuration set" and still sends, so a rollback here degrades rather
       # than breaks.
       SES_CONFIGURATION_SET = aws_sesv2_configuration_set.contact.configuration_set_name
+      # Offers hybrid post-quantum key exchange (X25519MLKEM768) on every
+      # outbound TLS call; Turnstile, DynamoDB and SSM pick it, SES still picks
+      # X25519. The nodejs22.x bootstrap points OPENSSL_CONF at its own
+      # openssl.cnf, whose only setting is a Groups list without it, and AWS's
+      # comment there names /dev/null as the opt-in. OpenSSL's defaults then
+      # offer the hybrid group first. tls-kex.mjs logs the group at each cold
+      # start. nodejs26.x has it on by default, so this goes with that upgrade.
+      # The webhook and the alert relay set the same.
+      OPENSSL_CONF = "/dev/null"
     }
   }
 
