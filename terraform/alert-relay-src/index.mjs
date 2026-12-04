@@ -31,6 +31,12 @@
 //   SES_CONFIGURATION_SET   optional; adds this mail to the same reputation and
 //                           bounce/complaint tracking as the contact form
 
+import { logKeyExchange } from "./tls-kex.mjs";
+
+// Once per cold start, in Lambda only (never under node --test): which TLS key
+// exchange group outbound calls negotiate. See tls-kex.mjs.
+if (process.env.AWS_LAMBDA_FUNCTION_NAME) await logKeyExchange();
+
 let _sesClient = null;
 let _sesSend = null;
 

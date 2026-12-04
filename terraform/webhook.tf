@@ -128,6 +128,8 @@ resource "aws_lambda_function" "webhook" {
       WORKFLOW_FILE        = local.webhook_workflow_file
       SSM_URL_TOKEN_PARAM  = local.webhook_ssm_params.url_token
       SSM_GITHUB_PAT_PARAM = local.webhook_ssm_params.github_pat
+      # Post-quantum key exchange on outbound TLS; why /dev/null: contact.tf.
+      OPENSSL_CONF = "/dev/null"
     }
   }
 

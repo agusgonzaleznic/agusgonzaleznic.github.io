@@ -22,6 +22,11 @@
 // Reserved concurrency: DO NOT set (account limit is low). See webhook.tf note.
 
 import { createHash, randomUUID } from "node:crypto";
+import { logKeyExchange } from "./tls-kex.mjs";
+
+// Once per cold start, in Lambda only (never under node --test): which TLS key
+// exchange group outbound calls negotiate. See tls-kex.mjs.
+if (process.env.AWS_LAMBDA_FUNCTION_NAME) await logKeyExchange();
 
 // ---- tuning constants (see the 10 controls below) ---------------------------
 // Control 3. Sized so the ADVERTISED 4,000-character message limit is actually
