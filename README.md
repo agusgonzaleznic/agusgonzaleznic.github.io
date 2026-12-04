@@ -207,6 +207,7 @@ repo, the bundle, the build logs or a pull request.
 | Turnstile only on interaction | `src/lib/turnstile.ts` loads Cloudflare's script on the first interaction with the form |
 | Content Security Policy | Set by CloudFront's response headers policy in `terraform/cdn.tf` |
 | Production stays reachable | `.github/workflows/synthetic.yml` probes the live site twice a day (see [deployment](#-deployment-and-ci)) |
+| Post-quantum key exchange | Browsers negotiate `X25519MLKEM768` with CloudFront by AWS default, and GitHub Pages offers it for mta-sts. `.github/workflows/synthetic.yml` fails if any of the three hosts stops |
 
 To report a vulnerability, use the
 **[shared security policy](https://github.com/agusgonzaleznic/.github/blob/main/SECURITY.md)**.
@@ -310,7 +311,7 @@ and Markdown lint workflows come from
 | `ci.yml` | Pull requests to `main`, and manually | A cheap job decides whether the site can be affected. If so it lints, builds and runs the browser suite. The `CI required` job is the one required check and always reports |
 | `deploy.yml` | Every push to `main` except one that changes only Terraform, Markdown, `ci.yml`, `terraform.yml`, `.env.example`, `.gitignore` or `LICENSE`, plus the Storyblok rebuild (a manual dispatch) | Plans translation without spending, builds all languages, deploys to GitHub Pages, then invalidates the CloudFront cache and waits for it to finish |
 | `terraform.yml` | Pull requests and pushes that touch `terraform/**` (Markdown excluded), and manually | Plans on pull requests with a comment, then applies behind gated environments. See [infrastructure](#infrastructure) |
-| `synthetic.yml` | 07:14 and 19:14 UTC daily, and manually | Probes the live site: `/` returns 200, `/api/contact` returns 405, a random path returns 404, `/de/` returns 200, `/blog/rss.xml` returns 200, and the TLS certificate has at least 30 days left |
+| `synthetic.yml` | 07:14 and 19:14 UTC daily, and manually | Probes the live site: `/` returns 200, `/api/contact` returns 405, a random path returns 404, `/de/` returns 200, `/blog/rss.xml` returns 200, and the TLS certificate has at least 30 days left. A second job fails if the apex, www or mta-sts stop negotiating hybrid post-quantum key exchange (`X25519MLKEM768`) |
 | `markdown-lint.yml` | Pull requests and pushes to `main` | Lints every Markdown file with the shared rules in github-reusable-workflows. Not a required check |
 
 > [!NOTE]

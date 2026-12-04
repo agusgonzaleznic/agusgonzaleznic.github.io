@@ -21,6 +21,12 @@ name: Synthetic check
 #   TLS cert          >30d: ACM auto-renewal actually happened. ACM starts
 #                           renewing 60 days out, so a cert inside 30 days means
 #                           the automation has already burned half its window.
+#
+# The Post-quantum job asserts that the apex and www (CloudFront) and mta-sts
+# (GitHub Pages) still negotiate X25519MLKEM768, hybrid post-quantum key
+# exchange. Neither edge has a setting for it here, so a security-policy change,
+# a DNS move or an edge rollback would drop it with no other signal. SES, GitHub
+# and DeepL, which the Lambdas and the build call, are reported as notices only.
 
 on:
   schedule:
@@ -37,6 +43,16 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The check, its two local controls and the notices live in the shared
+  # workflow; this job grants it nothing.
+  post-quantum:
+    name: Post-quantum
+    uses: agusgonzaleznic/github-reusable-workflows/.github/workflows/tls-key-exchange.yml@b6e258f6c8a74a44b0b8fb8a1d4fe5fdce17bd14 # v1.16.0
+    permissions: {}
+    with:
+      hosts: agusgonzaleznic.com www.agusgonzaleznic.com mta-sts.agusgonzaleznic.com
+      notice-hosts: email.us-east-1.amazonaws.com api.github.com api.deepl.com api-free.deepl.com
+
   probe:
     name: Probe production
     runs-on: ubuntu-latest
