@@ -25,7 +25,8 @@ import { createHash, randomUUID } from "node:crypto";
 import { logKeyExchange } from "./tls-kex.mjs";
 
 // Once per cold start, in Lambda only (never under node --test): which TLS key
-// exchange group outbound calls negotiate. See tls-kex.mjs.
+// exchange group this runtime negotiates with a server that supports the
+// hybrid. Each real call gets what its own server picks. See tls-kex.mjs.
 if (process.env.AWS_LAMBDA_FUNCTION_NAME) await logKeyExchange();
 
 // ---- tuning constants (see the 10 controls below) ---------------------------

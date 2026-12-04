@@ -1,7 +1,9 @@
-// Logs, once per cold start, which TLS key exchange group this function's
-// outbound connections negotiate. Node can't name a hybrid group itself, so it
-// is read back from the far end: Cloudflare's trace endpoint prints the group
-// the server agreed (kex=) and the protocol (tls=).
+// Logs, once per cold start, which TLS key exchange group this function's TLS
+// stack negotiates with a server that supports the hybrid. Node can't name a
+// hybrid group itself, so it is read back from the far end: Cloudflare's trace
+// endpoint prints the group the server agreed (kex=) and the protocol (tls=).
+// Each real call still gets what its own server picks: SES and GitHub pick
+// X25519 today.
 //
 // Why it exists: terraform sets OPENSSL_CONF=/dev/null on this function. The
 // nodejs22.x bootstrap otherwise points OpenSSL at its own openssl.cnf, whose
@@ -16,7 +18,7 @@
 // source folders; contact-lambda-src/tls-kex.test.mjs keeps them identical.
 
 export const TRACE_URL = "https://challenges.cloudflare.com/cdn-cgi/trace";
-const TIMEOUT_MS = 1500;
+export const TIMEOUT_MS = 1500;
 
 // The kex= and tls= fields of a trace body; null for a field that is missing.
 export function parseTrace(text) {

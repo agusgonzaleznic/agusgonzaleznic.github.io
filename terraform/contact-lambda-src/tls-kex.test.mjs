@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { TRACE_URL, parseTrace, logKeyExchange } from "./tls-kex.mjs";
+import { TRACE_URL, TIMEOUT_MS, parseTrace, logKeyExchange } from "./tls-kex.mjs";
 
 const FOLDERS = [
   "../contact-lambda-src/",
@@ -104,13 +104,16 @@ test("a network error is logged by name and never thrown", async () => {
   assert.equal(JSON.parse(lines[0]).error, "TypeError");
 });
 
-test("a server that never answers is cut off at the timeout", async () => {
+// The test timeout turns a dropped abort signal into a failure, not a hang.
+test("a server that never answers is cut off at the timeout", { timeout: 5000 }, async () => {
   // The interval stands in for a real request's open socket, which is what
   // keeps the event loop alive until the cut-off: AbortSignal.timeout's own
   // timer is unref'd, and on Node 22 the test would end before it fired.
   const hang = (_url, { signal }) =>
     new Promise((_resolve, reject) => {
-      const socket = setInterval(() => {}, 1000);
+      // Listener first: with no signal this throws before the interval exists,
+      // so the file fails instead of staying alive.
+      let socket;
       signal.addEventListener(
         "abort",
         () => {
@@ -119,11 +122,16 @@ test("a server that never answers is cut off at the timeout", async () => {
         },
         { once: true },
       );
+      socket = setInterval(() => {}, 1000);
     });
   const started = Date.now();
   const r = await logKeyExchange({ fetchImpl: hang, log: () => {}, timeoutMs: 50 });
   assert.equal(r.error, "TimeoutError");
   assert.ok(Date.now() - started < 1000, "returned soon after the timeout");
+});
+
+test("the cut-off stays short: every cold start pays it, inside the 10 s init", () => {
+  assert.ok(TIMEOUT_MS > 0 && TIMEOUT_MS <= 1500, `TIMEOUT_MS is ${TIMEOUT_MS}`);
 });
 
 test("the three copies of tls-kex.mjs are identical", () => {

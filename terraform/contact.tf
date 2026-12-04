@@ -247,8 +247,9 @@ resource "aws_lambda_function" "contact" {
       # configuration set" and still sends, so a rollback here degrades rather
       # than breaks.
       SES_CONFIGURATION_SET = aws_sesv2_configuration_set.contact.configuration_set_name
-      # Hybrid post-quantum key exchange (X25519MLKEM768) on every outbound
-      # TLS call. The nodejs22.x bootstrap points OPENSSL_CONF at its own
+      # Offers hybrid post-quantum key exchange (X25519MLKEM768) on every
+      # outbound TLS call; Turnstile, DynamoDB and SSM pick it, SES still picks
+      # X25519. The nodejs22.x bootstrap points OPENSSL_CONF at its own
       # openssl.cnf, whose only setting is a Groups list without it, and AWS's
       # comment there names /dev/null as the opt-in. OpenSSL's defaults then
       # offer the hybrid group first. tls-kex.mjs logs the group at each cold
