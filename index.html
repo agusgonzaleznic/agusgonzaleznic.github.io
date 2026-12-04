@@ -153,18 +153,18 @@
       Self-hosted fonts (latin subsets, google-webfonts-helper). The design is
       consolidated onto four faces; three are preloaded because the fold uses
       them: Inter 400 (body), Inter 500 (nav links, badges, buttons) and
-      Playfair 700 (all headings, nav wordmark). font-display: optional below
-      guarantees no mid-page font swap and zero font CLS.
+      Playfair 700 (all headings, nav wordmark). The preloads start the
+      downloads early so the real faces usually arrive before first paint.
 
-      Measured tradeoff (like-for-like local Lighthouse A/B, mobile): Chrome
-      delays first paint for preloaded font-display:optional fonts, so these
-      ~72 KB of preloads cost roughly +0.9s FCP/LCP under Lighthouse's
-      simulated-4G model, in exchange for CLS 0.095 -> 0 and no FOUT. Real-user
-      first-paint delay is capped far lower by optional's ~100ms font block
-      window. Do not add preloads without re-running that A/B; the remaining
-      non-preloaded face (Inter 700, stat numbers below the fold) may keep the
-      metric-matched fallback on a slow first visit: layout-stable, cached
-      for repeat visits.
+      font-display: swap below, NOT optional. optional (used until 2026-12-04)
+      gives a face a ~100ms window and no swap period: a face that arrives
+      later is downloaded and then ignored for the whole page, so a first
+      visit on a slow link showed Georgia and Arial until a reload. Reproduced
+      with the fonts delayed 300ms on a cold cache: the fallbacks stayed after
+      the faces had loaded. swap shows the metric-matched fallback for that
+      moment and then the real face, and the size-adjust overrides on the
+      fallbacks keep the line boxes in place, so the swap moves almost
+      nothing. Do not go back to optional without that trade in mind.
     -->
     <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-v20-latin-regular.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-v20-latin-500.woff2" crossorigin />
@@ -176,15 +176,14 @@
     <!-- Critical CSS - Inlined for faster initial render -->
     <style>
       /*
-        font-display: optional. If a face is not ready at first paint the
-        metric-matched fallback renders and KEEPS (no re-style/FOUT ever).
-        Preloaded faces are essentially always ready; the rest are cached
-        for the next navigation.
+        font-display: swap. If a face is not ready at first paint the
+        metric-matched fallback renders, and the real face replaces it as soon
+        as it arrives. See the comment above the preloads for why not optional.
       */
-      @font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/inter-v20-latin-regular.woff2) format("woff2")}
-      @font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:optional;src:url(/fonts/inter-v20-latin-500.woff2) format("woff2")}
-      @font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:optional;src:url(/fonts/inter-v20-latin-700.woff2) format("woff2")}
-      @font-face{font-family:"Playfair Display";font-style:normal;font-weight:700;font-display:optional;src:url(/fonts/playfair-display-v40-latin-700.woff2) format("woff2")}
+      @font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-v20-latin-regular.woff2) format("woff2")}
+      @font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-v20-latin-500.woff2) format("woff2")}
+      @font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/inter-v20-latin-700.woff2) format("woff2")}
+      @font-face{font-family:"Playfair Display";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/playfair-display-v40-latin-700.woff2) format("woff2")}
       /*
         Inter 600 and Playfair 400/600 are intentionally NOT shipped: the
         design uses only the four weights above, and any stray font-semibold
