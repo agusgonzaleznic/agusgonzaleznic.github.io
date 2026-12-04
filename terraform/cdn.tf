@@ -320,9 +320,11 @@ resource "aws_cloudfront_response_headers_policy" "immutable_assets" {
 # response carried `expires` at exactly `date` + 600s alongside
 # `cache-control: public, max-age=31536000, immutable`.
 #
-# The consequence was worst for fonts. index.html sets font-display: optional,
-# which gives a face a ~100ms block window and NO swap period: miss it and the
-# page renders in metric-matched Georgia and never swaps. Every edge expiry meant
+# The consequence was worst for fonts. Until 2026-12-04 index.html set
+# font-display: optional, which gives a face a ~100ms block window and NO swap
+# period: miss it and the page rendered in metric-matched Georgia and never
+# swapped. It now sets swap, so a miss costs a visible swap a moment later
+# instead of the whole page, and a fast font still matters. Every edge expiry meant
 # the next viewer paid an origin fetch inside that window, roughly 144 times a
 # day per edge rather than once a year.
 #

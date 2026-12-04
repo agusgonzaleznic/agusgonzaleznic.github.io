@@ -677,6 +677,17 @@ export const Contact = ({ block }: { block?: ContactBlock }) => {
                   Honeypot. Off-screen and hidden from assistive tech + the tab
                   order; bots that auto-fill every field will populate it and the
                   server silently drops those submissions.
+
+                  Its id, name and label must give browser autofill and password
+                  managers nothing to match, because whatever fills it drops a
+                  real message with a fake "sent". As "company_website" with the
+                  label "Company Website", Chrome 158 predicted COMPANY_NAME for it
+                  (--show-autofill-type-predictions), and on 2026-12-04 the
+                  owner's own test message arrived with it filled and was
+                  dropped. autoComplete="off" does not stop Chrome's address
+                  autofill; the data-* attributes opt out of 1Password, LastPass,
+                  Bitwarden and Dashlane. The body key stays company_website,
+                  which is what the contact Lambda reads.
                 */}
                 <div
                   aria-hidden="true"
@@ -689,13 +700,17 @@ export const Contact = ({ block }: { block?: ContactBlock }) => {
                     overflow: "hidden",
                   }}
                 >
-                  <label htmlFor="company_website">Company Website</label>
+                  <label htmlFor="cf-extra">Leave this field empty</label>
                   <input
-                    id="company_website"
-                    name="company_website"
+                    id="cf-extra"
+                    name="cf_extra"
                     type="text"
                     tabIndex={-1}
                     autoComplete="off"
+                    data-1p-ignore=""
+                    data-lpignore="true"
+                    data-bwignore="true"
+                    data-form-type="other"
                     value={companyWebsite}
                     onChange={(e) => setCompanyWebsite(e.target.value)}
                   />
