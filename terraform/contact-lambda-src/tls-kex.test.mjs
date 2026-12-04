@@ -105,10 +105,21 @@ test("a network error is logged by name and never thrown", async () => {
 });
 
 test("a server that never answers is cut off at the timeout", async () => {
+  // The interval stands in for a real request's open socket, which is what
+  // keeps the event loop alive until the cut-off: AbortSignal.timeout's own
+  // timer is unref'd, and on Node 22 the test would end before it fired.
   const hang = (_url, { signal }) =>
-    new Promise((_resolve, reject) =>
-      signal.addEventListener("abort", () => reject(signal.reason), { once: true }),
-    );
+    new Promise((_resolve, reject) => {
+      const socket = setInterval(() => {}, 1000);
+      signal.addEventListener(
+        "abort",
+        () => {
+          clearInterval(socket);
+          reject(signal.reason);
+        },
+        { once: true },
+      );
+    });
   const started = Date.now();
   const r = await logKeyExchange({ fetchImpl: hang, log: () => {}, timeoutMs: 50 });
   assert.equal(r.error, "TimeoutError");
