@@ -109,7 +109,7 @@ jobs:
       # Deliberately no `|| vars.AWS_TF_ROLE_ARN` fallback: the write role no
       # longer trusts any PR subject, so a fallback could only turn a missing
       # variable into a confusing AssumeRole error instead of an obvious one.
-      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_TF_PLAN_ROLE_ARN }}
           aws-region: us-east-1
@@ -338,7 +338,7 @@ jobs:
 
       # READ-ONLY role. A PR plan runs code from a branch and must never hold
       # iam: write; that is the whole reason there are two bootstrap roles.
-      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_TF_BOOTSTRAP_PLAN_ROLE_ARN }}
           aws-region: us-east-1
@@ -468,7 +468,7 @@ jobs:
             exit 1
           fi
 
-      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_TF_BOOTSTRAP_PLAN_ROLE_ARN }}
           aws-region: us-east-1
@@ -601,7 +601,7 @@ jobs:
             exit 1
           fi
 
-      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_TF_BOOTSTRAP_ROLE_ARN }}
           aws-region: us-east-1
@@ -682,7 +682,7 @@ jobs:
             exit 1
           fi
 
-      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_TF_ROLE_ARN }}
           aws-region: us-east-1
