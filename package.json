@@ -55,7 +55,7 @@
     "@radix-ui/react-toggle": "1.2.1",
     "@radix-ui/react-toggle-group": "1.2.1",
     "@radix-ui/react-tooltip": "1.4.1",
-    "@storyblok/react": "7.5.2",
+    "@storyblok/react": "8.1.0",
     "@tanstack/react-query": "5.108.4",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
