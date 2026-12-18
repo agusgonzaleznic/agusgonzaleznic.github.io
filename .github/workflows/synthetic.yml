@@ -47,7 +47,7 @@ jobs:
   # workflow; this job grants it nothing.
   post-quantum:
     name: Post-quantum
-    uses: agusgonzaleznic/github-reusable-workflows/.github/workflows/tls-key-exchange.yml@b6e258f6c8a74a44b0b8fb8a1d4fe5fdce17bd14 # v1.16.0
+    uses: agusgonzaleznic/github-reusable-workflows/.github/workflows/tls-key-exchange.yml@3fcc39c1392ae6b43cb7365346ff519e8c5fb59f # v1.17.0
     permissions: {}
     with:
       hosts: agusgonzaleznic.com www.agusgonzaleznic.com mta-sts.agusgonzaleznic.com
