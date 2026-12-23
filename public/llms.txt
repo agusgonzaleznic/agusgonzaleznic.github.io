@@ -36,13 +36,14 @@ cloud-native architecture; FinOps and cloud cost control; site reliability and
 incident management; organizational design; and transitions from engineering into
 management.
 
-**Representative results (from teams he has led):** cut cloud spend by 40% through
-FinOps practice and vendor negotiation; sustained 99.99% uptime with DR/HA
-playbooks and multi-region failover; made releases 3× faster via GitOps, CI/CD,
-and trunk-based development; shortened lead time by 75% after moving to
-multi-account AWS with automated deployments; lifted team velocity 50% by pairing
-OKRs with DORA metrics; and sped up onboarding 60% by standardizing processes and
-documentation.
+**Representative results:** built five teams from scratch, across web3,
+e-mobility, gaming, fintech, and news media; hired about 35 people across his
+career; grew Ualá's DevOps, DataOps, and DevSecOps engineering from 3 to 25
+engineers through its Series B and Series C; led 20 engineers across four teams
+as VP of Engineering at JUCR, with the team leads reporting to him; worked across
+four compliance frameworks (SOC 2, ISO 27001, PCI-DSS, and GDPR) in fintech,
+e-mobility, and healthtech; and sustained 99.99% uptime with DR/HA playbooks and
+multi-region failover.
 
 **Experience:** Head of Infrastructure & Security at Safe Labs GmbH / web3
 (2025–present); Infrastructure & Security Lead, then VP of Engineering, at JUCR GmbH / EV

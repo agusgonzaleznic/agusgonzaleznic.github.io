@@ -88,10 +88,6 @@ msgstr "8. Data Security and Obligation to Provide Data"
 msgid "A few months into the role and drowning. Instead of handing over a framework, we rehearsed the conversations they were avoiding (delegation, feedback, saying no) until having them for real felt routine."
 msgstr "A few months into the role and drowning. Instead of handing over a framework, we rehearsed the conversations they were avoiding (delegation, feedback, saying no) until having them for real felt routine."
 
-#: src/components/Impact.tsx
-msgid "A multi-account AWS migration with deployments automated end to end"
-msgstr "A multi-account AWS migration with deployments automated end to end"
-
 #: src/components/Footer.tsx
 #: src/components/Navigation.tsx
 #: src/pages/About.tsx
@@ -110,6 +106,14 @@ msgstr "Accept"
 #: src/pages/Legal.tsx
 msgid "access your personal data (Art. 15),"
 msgstr "access your personal data (Art. 15),"
+
+#: src/components/Impact.tsx
+msgid "Across my career, for the teams I've built and led"
+msgstr "Across my career, for the teams I've built and led"
+
+#: src/components/Impact.tsx
+msgid "Across Web3, e-mobility, gaming, fintech, and news media"
+msgstr "Across Web3, e-mobility, gaming, fintech, and news media"
 
 #: src/pages/Legal.tsx
 msgid "After withdrawing, the consent banner will reappear on your next visit."
@@ -150,6 +154,10 @@ msgstr "As a service provider, I am responsible for my own content on these page
 #: src/pages/Legal.tsx
 msgid "As of July 2026, reviewed by the site owner. This page was drafted with assistance and is not legal advice."
 msgstr "As of July 2026, reviewed by the site owner. This page was drafted with assistance and is not legal advice."
+
+#: src/components/Impact.tsx
+msgid "At JUCR as VP of Engineering, with the team leads reporting to me"
+msgstr "At JUCR as VP of Engineering, with the team leads reporting to me"
 
 #: src/pages/Legal.tsx
 msgid "AWS and Cloudflare act as processors for the contact form. Data may be transferred to servers in the United States; these transfers are covered by the transfer mechanisms in the respective data processing agreements (AWS additionally relies on the EU–US Data Privacy Framework, as set out in section 2)."
@@ -238,10 +246,6 @@ msgid "Clear goals, working feedback loops, and OKRs that tie each person's grow
 msgstr "Clear goals, working feedback loops, and OKRs that tie each person's growth to business results, so your team knows exactly what winning looks like this quarter."
 
 #: src/components/Impact.tsx
-msgid "Cloud Cost Reduction"
-msgstr "Cloud Cost Reduction"
-
-#: src/components/Impact.tsx
 msgid "Cloud Security Manager"
 msgstr "Cloud Security Manager"
 
@@ -265,6 +269,10 @@ msgstr "Coaching Services"
 #: src/components/RelatedPages.tsx
 msgid "Common questions about fit, format, and how we start"
 msgstr "Common questions about fit, format, and how we start"
+
+#: src/components/Impact.tsx
+msgid "Compliance Frameworks"
+msgstr "Compliance Frameworks"
 
 #: src/components/Footer.tsx
 msgid "Connect"
@@ -377,9 +385,17 @@ msgstr "Engineering Leadership Coaching Philosophy"
 msgid "Engineering managers, directors, and team leads"
 msgstr "Engineering managers, directors, and team leads"
 
+#: src/components/Impact.tsx
+msgid "Engineers Across Four Teams"
+msgstr "Engineers Across Four Teams"
+
 #: src/components/Services.tsx
 msgid "Engineers and managers at career inflection points"
 msgstr "Engineers and managers at career inflection points"
+
+#: src/components/Impact.tsx
+msgid "Engineers at Ualá"
+msgstr "Engineers at Ualá"
 
 #: src/pages/Legal.tsx
 msgid "erasure (Art. 17),"
@@ -414,18 +430,6 @@ msgstr "Failed to send message. Please try again or email me directly."
 #: src/pages/Faq.tsx
 msgid "FAQ"
 msgstr "FAQ"
-
-#: src/components/Impact.tsx
-msgid "Faster Onboarding"
-msgstr "Faster Onboarding"
-
-#: src/components/Impact.tsx
-msgid "Faster Releases"
-msgstr "Faster Releases"
-
-#: src/components/Impact.tsx
-msgid "FinOps discipline plus hard-nosed vendor negotiations: money back into the roadmap"
-msgstr "FinOps discipline plus hard-nosed vendor negotiations: money back into the roadmap"
 
 #: src/components/Testimonials.tsx
 msgid "FinTech scale-up"
@@ -487,6 +491,10 @@ msgstr "Google's <0>Consent Mode v2</0> is used: every consent signal defaults t
 #: src/components/CookieNotice.tsx
 msgid "Got it"
 msgstr "Got it"
+
+#: src/components/Impact.tsx
+msgid "Grown from 3 across DevOps, DataOps, and DevSecOps, through Series B and Series C"
+msgstr "Grown from 3 across DevOps, DataOps, and DevSecOps, through Series B and Series C"
 
 #: src/components/Philosophy.tsx
 msgid "Growth through Clarity"
@@ -741,10 +749,6 @@ msgstr "Numbers I Stand Behind"
 msgid "object to processing based on legitimate interests (Art. 21), and"
 msgstr "object to processing based on legitimate interests (Art. 21), and"
 
-#: src/components/Impact.tsx
-msgid "OKRs paired with DORA metrics, used as working tools rather than dashboards"
-msgstr "OKRs paired with DORA metrics, used as working tools rather than dashboards"
-
 #: src/components/Testimonials.tsx
 msgid "One team became four in a year and everything got slower; it usually does. We sketched an org structure early on, then stress-tested and adjusted it over the following quarters as the company kept growing."
 msgstr "One team became four in a year and everything got slower; it usually does. We sketched an org structure early on, then stress-tested and adjusted it over the following quarters as the company kept growing."
@@ -776,6 +780,10 @@ msgstr "Outcomes Over Optics"
 #: src/pages/NotFound.tsx
 msgid "Page not found | Agustin Gonzalez Nicolini"
 msgstr "Page not found | Agustin Gonzalez Nicolini"
+
+#: src/components/Impact.tsx
+msgid "People Hired"
+msgstr "People Hired"
 
 #: src/components/Footer.tsx
 #: src/components/Navigation.tsx
@@ -848,10 +856,6 @@ msgstr "Read"
 msgid "rectification (Art. 16),"
 msgstr "rectification (Art. 16),"
 
-#: src/components/Impact.tsx
-msgid "Reduced Lead Time"
-msgstr "Reduced Lead Time"
-
 #: src/components/HowIWork.tsx
 msgid "Resilience and compliance as design inputs, not afterthoughts: a habit from years of PCI-DSS, SOC 2, ISO 27001, and GDPR work."
 msgstr "Resilience and compliance as design inputs, not afterthoughts: a habit from years of PCI-DSS, SOC 2, ISO 27001, and GDPR work."
@@ -895,6 +899,10 @@ msgstr "Senior Engineering Manager"
 msgid "Services"
 msgstr "Services"
 
+#: src/components/Impact.tsx
+msgid "SOC 2, ISO 27001, PCI-DSS, and GDPR, across fintech, e-mobility, and healthtech"
+msgstr "SOC 2, ISO 27001, PCI-DSS, and GDPR, across fintech, e-mobility, and healthtech"
+
 #: src/components/Contact.tsx
 msgid "Some details look off. Please check the form and try again."
 msgstr "Some details look off. Please check the form and try again."
@@ -902,10 +910,6 @@ msgstr "Some details look off. Please check the form and try again."
 #: src/components/Services.tsx
 msgid "Stakeholder influence & C-suite communication"
 msgstr "Stakeholder influence & C-suite communication"
-
-#: src/components/Impact.tsx
-msgid "Standardized processes and documentation a new hire can follow on day one"
-msgstr "Standardized processes and documentation a new hire can follow on day one"
 
 #: src/components/Impact.tsx
 msgid "System Uptime"
@@ -920,8 +924,8 @@ msgid "Team rituals, retrospectives & continuous improvement"
 msgstr "Team rituals, retrospectives & continuous improvement"
 
 #: src/components/Impact.tsx
-msgid "Team Velocity Boost"
-msgstr "Team Velocity Boost"
+msgid "Teams Built from Scratch"
+msgstr "Teams Built from Scratch"
 
 #: src/components/Services.tsx
 msgid "Technology roadmap alignment with business goals"
@@ -1038,10 +1042,6 @@ msgstr "Too many requests: please wait {wait} before trying again, or email me d
 #: src/components/Contact.tsx
 msgid "Too many requests. Please wait a moment, or email me directly."
 msgstr "Too many requests. Please wait a moment, or email me directly."
-
-#: src/components/Impact.tsx
-msgid "Trunk-based development, CI/CD, and GitOps: releasing became routine, not an event"
-msgstr "Trunk-based development, CI/CD, and GitOps: releasing became routine, not an event"
 
 #: src/components/Testimonials.tsx
 msgid "Typical Engagements"

@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { TrendingDown, Shield, Users, Rocket, Target, type LucideIcon } from "lucide-react";
+import { Shield, ShieldCheck, Users, Rocket, Target, type LucideIcon } from "lucide-react";
 import { Zap } from "@/lib/pinned-icons";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { msg } from "@lingui/core/macro";
@@ -8,16 +8,17 @@ import { resolveIcon } from "@/lib/storyblok-icons";
 import type { PageBlock } from "@/lib/pages";
 import { SECTION_HEADER_MARGIN, SECTION_PADDING } from "@/lib/layout";
 
-// Hardcoded fallback + seed source. `value` (e.g. "40%"), `period`, and
+// Hardcoded fallback + seed source. `value` (e.g. "99.99%"), `period`, and
 // `company` are deliberately NOT translated (locale-neutral / proper nouns):
 // the field-aware translator leaves them byte-identical across locales.
+// Every number here traces to the CV; a percentage needs a baseline and a period.
 const DEFAULT_STATS: { icon: LucideIcon; value: string; label: MessageDescriptor; description: MessageDescriptor }[] = [
-  { icon: TrendingDown, value: "40%", label: msg`Cloud Cost Reduction`, description: msg`FinOps discipline plus hard-nosed vendor negotiations: money back into the roadmap` },
+  { icon: Rocket, value: "5", label: msg`Teams Built from Scratch`, description: msg`Across Web3, e-mobility, gaming, fintech, and news media` },
+  { icon: Users, value: "~35", label: msg`People Hired`, description: msg`Across my career, for the teams I've built and led` },
+  { icon: Target, value: "25", label: msg`Engineers at Ualá`, description: msg`Grown from 3 across DevOps, DataOps, and DevSecOps, through Series B and Series C` },
+  { icon: Zap, value: "20", label: msg`Engineers Across Four Teams`, description: msg`At JUCR as VP of Engineering, with the team leads reporting to me` },
+  { icon: ShieldCheck, value: "4", label: msg`Compliance Frameworks`, description: msg`SOC 2, ISO 27001, PCI-DSS, and GDPR, across fintech, e-mobility, and healthtech` },
   { icon: Shield, value: "99.99%", label: msg`System Uptime`, description: msg`Multi-region failover and DR/HA playbooks, built so a bad day in one region stays invisible to users` },
-  { icon: Rocket, value: "3×", label: msg`Faster Releases`, description: msg`Trunk-based development, CI/CD, and GitOps: releasing became routine, not an event` },
-  { icon: Zap, value: "75%", label: msg`Reduced Lead Time`, description: msg`A multi-account AWS migration with deployments automated end to end` },
-  { icon: Users, value: "50%", label: msg`Team Velocity Boost`, description: msg`OKRs paired with DORA metrics, used as working tools rather than dashboards` },
-  { icon: Target, value: "60%", label: msg`Faster Onboarding`, description: msg`Standardized processes and documentation a new hire can follow on day one` },
 ];
 
 // `period` stays locale-neutral in the CMS and the translator, so the one word

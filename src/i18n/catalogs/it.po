@@ -86,10 +86,6 @@ msgstr "8. Sicurezza dei dati e obbligo di fornire i dati"
 msgid "A few months into the role and drowning. Instead of handing over a framework, we rehearsed the conversations they were avoiding (delegation, feedback, saying no) until having them for real felt routine."
 msgstr "Da pochi mesi nel ruolo e già in affanno. Invece di consegnargli un framework, abbiamo provato e riprovato le conversazioni che stava evitando (delegare, dare feedback, dire di no) finché affrontarle davvero non è diventato routine."
 
-#: src/components/Impact.tsx
-msgid "A multi-account AWS migration with deployments automated end to end"
-msgstr "Una migrazione AWS su più account con deploy automatizzati end to end"
-
 #: src/components/Footer.tsx
 #: src/components/Navigation.tsx
 #: src/pages/About.tsx
@@ -108,6 +104,14 @@ msgstr "Accetta"
 #: src/pages/Legal.tsx
 msgid "access your personal data (Art. 15),"
 msgstr "accedere ai tuoi dati personali (art. 15),"
+
+#: src/components/Impact.tsx
+msgid "Across my career, for the teams I've built and led"
+msgstr "Nel corso della mia carriera, per i team che ho costruito e guidato"
+
+#: src/components/Impact.tsx
+msgid "Across Web3, e-mobility, gaming, fintech, and news media"
+msgstr "Tra Web3, E-Mobility, Gaming, Fintech e media d'informazione"
 
 #: src/pages/Legal.tsx
 msgid "After withdrawing, the consent banner will reappear on your next visit."
@@ -148,6 +152,10 @@ msgstr "In qualità di fornitore di servizi, sono responsabile dei contenuti da 
 #: src/pages/Legal.tsx
 msgid "As of July 2026, reviewed by the site owner. This page was drafted with assistance and is not legal advice."
 msgstr "Al luglio 2026, revisionata dal titolare del sito. Questa pagina è stata redatta con l'ausilio di terzi e non costituisce una consulenza legale."
+
+#: src/components/Impact.tsx
+msgid "At JUCR as VP of Engineering, with the team leads reporting to me"
+msgstr "In JUCR come VP of Engineering, con i team lead che riportavano a me"
 
 #: src/pages/Legal.tsx
 msgid "AWS and Cloudflare act as processors for the contact form. Data may be transferred to servers in the United States; these transfers are covered by the transfer mechanisms in the respective data processing agreements (AWS additionally relies on the EU–US Data Privacy Framework, as set out in section 2)."
@@ -236,10 +244,6 @@ msgid "Clear goals, working feedback loops, and OKRs that tie each person's grow
 msgstr "Obiettivi chiari, cicli di feedback efficaci e OKR che collegano la crescita di ciascuno ai risultati di business, così il tuo team sa esattamente cosa significhi vincere in questo trimestre."
 
 #: src/components/Impact.tsx
-msgid "Cloud Cost Reduction"
-msgstr "Riduzione dei costi del cloud"
-
-#: src/components/Impact.tsx
 msgid "Cloud Security Manager"
 msgstr "Responsabile della sicurezza cloud"
 
@@ -263,6 +267,10 @@ msgstr "Servizi di Coaching"
 #: src/components/RelatedPages.tsx
 msgid "Common questions about fit, format, and how we start"
 msgstr "Domande frequenti su fit, formato e come iniziamo"
+
+#: src/components/Impact.tsx
+msgid "Compliance Frameworks"
+msgstr "Framework di conformità"
 
 #: src/components/Footer.tsx
 msgid "Connect"
@@ -375,9 +383,17 @@ msgstr "La mia filosofia di Coaching per la leadership ingegneristica"
 msgid "Engineering managers, directors, and team leads"
 msgstr "Engineering manager, director e team lead"
 
+#: src/components/Impact.tsx
+msgid "Engineers Across Four Teams"
+msgstr "Ingegneri in quattro team"
+
 #: src/components/Services.tsx
 msgid "Engineers and managers at career inflection points"
 msgstr "Ingegneri e manager a un punto di svolta nella propria carriera"
+
+#: src/components/Impact.tsx
+msgid "Engineers at Ualá"
+msgstr "Ingegneri in Ualá"
 
 #: src/pages/Legal.tsx
 msgid "erasure (Art. 17),"
@@ -412,18 +428,6 @@ msgstr "Impossibile inviare il messaggio. Riprova o scrivimi direttamente via em
 #: src/pages/Faq.tsx
 msgid "FAQ"
 msgstr "FAQ"
-
-#: src/components/Impact.tsx
-msgid "Faster Onboarding"
-msgstr "Onboarding più rapido"
-
-#: src/components/Impact.tsx
-msgid "Faster Releases"
-msgstr "Rilasci più rapidi"
-
-#: src/components/Impact.tsx
-msgid "FinOps discipline plus hard-nosed vendor negotiations: money back into the roadmap"
-msgstr "Disciplina FinOps unita a trattative serrate con i fornitori: soldi che tornano nella roadmap"
 
 #: src/components/Testimonials.tsx
 msgid "FinTech scale-up"
@@ -485,6 +489,10 @@ msgstr "Viene utilizzata la <0>Consent Mode v2</0> di Google: ogni segnale di co
 #: src/components/CookieNotice.tsx
 msgid "Got it"
 msgstr "Capito"
+
+#: src/components/Impact.tsx
+msgid "Grown from 3 across DevOps, DataOps, and DevSecOps, through Series B and Series C"
+msgstr "Partiti da 3, tra DevOps, DataOps e DevSecOps, nel corso della Serie B e della Serie C"
 
 #: src/components/Philosophy.tsx
 msgid "Growth through Clarity"
@@ -739,10 +747,6 @@ msgstr "I numeri che sostengo"
 msgid "object to processing based on legitimate interests (Art. 21), and"
 msgstr "opporti al trattamento basato su interessi legittimi (art. 21), e"
 
-#: src/components/Impact.tsx
-msgid "OKRs paired with DORA metrics, used as working tools rather than dashboards"
-msgstr "OKR abbinati a metriche DORA, usati come strumenti di lavoro e non come dashboard"
-
 #: src/components/Testimonials.tsx
 msgid "One team became four in a year and everything got slower; it usually does. We sketched an org structure early on, then stress-tested and adjusted it over the following quarters as the company kept growing."
 msgstr "Da un team siamo passati a quattro nel giro di un anno e tutto è diventato più lento; di solito succede. Abbiamo abbozzato una struttura organizzativa fin dall’inizio, per poi metterla alla prova e correggerla nei trimestri successivi, man mano che l’azienda continuava a crescere."
@@ -774,6 +778,10 @@ msgstr "I risultati prima delle apparenze"
 #: src/pages/NotFound.tsx
 msgid "Page not found | Agustin Gonzalez Nicolini"
 msgstr "Pagina non trovata | Agustin Gonzalez Nicolini"
+
+#: src/components/Impact.tsx
+msgid "People Hired"
+msgstr "Persone assunte"
 
 #: src/components/Footer.tsx
 #: src/components/Navigation.tsx
@@ -846,10 +854,6 @@ msgstr "Leggi"
 msgid "rectification (Art. 16),"
 msgstr "rettifica (art. 16),"
 
-#: src/components/Impact.tsx
-msgid "Reduced Lead Time"
-msgstr "Lead time ridotto"
-
 #: src/components/HowIWork.tsx
 msgid "Resilience and compliance as design inputs, not afterthoughts: a habit from years of PCI-DSS, SOC 2, ISO 27001, and GDPR work."
 msgstr "Resilienza e conformità come requisiti di progettazione, non come ripensamenti: un'abitudine maturata in anni di lavoro con PCI-DSS, SOC 2, ISO 27001 e GDPR."
@@ -893,6 +897,10 @@ msgstr "Senior Engineering Manager"
 msgid "Services"
 msgstr "Servizi"
 
+#: src/components/Impact.tsx
+msgid "SOC 2, ISO 27001, PCI-DSS, and GDPR, across fintech, e-mobility, and healthtech"
+msgstr "SOC 2, ISO 27001, PCI-DSS e GDPR, tra Fintech, E-Mobility e HealthTech"
+
 #: src/components/Contact.tsx
 msgid "Some details look off. Please check the form and try again."
 msgstr "Alcuni dettagli sembrano non tornare. Controlla il modulo e riprova."
@@ -900,10 +908,6 @@ msgstr "Alcuni dettagli sembrano non tornare. Controlla il modulo e riprova."
 #: src/components/Services.tsx
 msgid "Stakeholder influence & C-suite communication"
 msgstr "Influenza degli stakeholder e comunicazione con la C-suite"
-
-#: src/components/Impact.tsx
-msgid "Standardized processes and documentation a new hire can follow on day one"
-msgstr "Processi e documentazione standardizzati che un nuovo assunto può seguire fin dal primo giorno"
 
 #: src/components/Impact.tsx
 msgid "System Uptime"
@@ -918,8 +922,8 @@ msgid "Team rituals, retrospectives & continuous improvement"
 msgstr "Rituali di team, retrospettive e miglioramento continuo"
 
 #: src/components/Impact.tsx
-msgid "Team Velocity Boost"
-msgstr "Aumento della velocità del team"
+msgid "Teams Built from Scratch"
+msgstr "Team costruiti da zero"
 
 #: src/components/Services.tsx
 msgid "Technology roadmap alignment with business goals"
@@ -1036,10 +1040,6 @@ msgstr "Troppe richieste: aspetta {wait} prima di riprovare, oppure scrivimi dir
 #: src/components/Contact.tsx
 msgid "Too many requests. Please wait a moment, or email me directly."
 msgstr "Troppe richieste. Attendi un momento, oppure scrivimi direttamente un'email."
-
-#: src/components/Impact.tsx
-msgid "Trunk-based development, CI/CD, and GitOps: releasing became routine, not an event"
-msgstr "Sviluppo trunk-based, CI/CD e GitOps: rilasciare è diventato una routine, non più un evento"
 
 #: src/components/Testimonials.tsx
 msgid "Typical Engagements"
