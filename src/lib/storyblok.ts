@@ -1,4 +1,7 @@
-import { storyblokInit, apiPlugin } from "@storyblok/react";
+import type { ComponentType } from "react";
+import { createApiClient } from "@storyblok/api-client";
+import { defineStoryblokBlocks, type StoryblokBlockData } from "@storyblok/react";
+import type { StoryblokComponent } from "@/lib/types/storyblok";
 import {
   Page,
   HeroBlock,
@@ -15,14 +18,12 @@ import {
 } from "@/components/storyblok";
 
 /**
- * Initialize Storyblok SDK
+ * Create the Content Delivery API client the Visual Editor preview fetches
+ * drafts with.
  *
- * This function initializes the Storyblok SDK with the access token from environment variables.
- * It configures the API plugin for fetching content and sets up caching.
- *
- * @returns Storyblok instance or null if token is not configured
+ * @returns the client, or null if VITE_STORYBLOK_ACCESS_TOKEN is not configured
  */
-const initStoryblok = () => {
+const createStoryblokClient = () => {
   const accessToken = import.meta.env.VITE_STORYBLOK_ACCESS_TOKEN;
 
   // Check if access token is configured
@@ -37,37 +38,50 @@ const initStoryblok = () => {
     return null;
   }
 
-  // Get API region from environment
-  const region = getStoryblokRegion();
-
-  // Initialize Storyblok with configuration
-  return storyblokInit({
+  return createApiClient({
     accessToken,
-    use: [apiPlugin], // Enable API plugin for content fetching
-    apiOptions: {
-      region, // Use region from environment or default to EU
-      cache: {
-        clear: "auto", // Automatically clear cache when content changes
-        type: "memory", // Use in-memory cache for better performance
-      },
-    },
-    // Register all Storyblok components
-    components: {
-      page: Page,
-      hero_block: HeroBlock,
-      about_block: AboutBlock,
-      stat_item: StatItem,
-      services_block: ServicesBlock,
-      service_item: ServiceItem,
-      testimonials_block: TestimonialsBlock,
-      testimonial_item: TestimonialItem,
-      philosophy_block: PhilosophyBlock,
-      principle_item: PrincipleItem,
-      impact_block: ImpactBlock,
-      metric_item: MetricItem,
-    },
+    region: getStoryblokRegion(), // Use region from environment or default to EU
   });
 };
+
+/**
+ * The blok registry.
+ *
+ * The block components import StoryblokBlock from this module, and this module
+ * imports them. The circular import is safe: defineStoryblokBlocks calls its
+ * function on the first render, after every module has loaded.
+ */
+const registry = defineStoryblokBlocks(() => ({
+  // Register all Storyblok components
+  components: {
+    page: Page,
+    hero_block: HeroBlock,
+    about_block: AboutBlock,
+    stat_item: StatItem,
+    services_block: ServicesBlock,
+    service_item: ServiceItem,
+    testimonials_block: TestimonialsBlock,
+    testimonial_item: TestimonialItem,
+    philosophy_block: PhilosophyBlock,
+    principle_item: PrincipleItem,
+    impact_block: ImpactBlock,
+    metric_item: MetricItem,
+  },
+}));
+
+/**
+ * Render one blok through the registry.
+ *
+ * The SDK types `block` as `StoryblokBlockData`, which carries an
+ * `[key: string]: unknown` index signature. Our blok interfaces in
+ * `@/lib/types/storyblok` deliberately do NOT (see `storyblok-editable.ts`), so
+ * the mismatch is absorbed here, once, instead of at every nested render. The
+ * cast is sound at runtime: StoryblokBlock picks the registered component by
+ * `component` and passes the block to it unchanged.
+ */
+export const StoryblokBlock = registry.StoryblokBlock as unknown as ComponentType<{
+  block?: StoryblokComponent | StoryblokBlockData;
+}>;
 
 /**
  * Check if Storyblok is enabled
@@ -87,4 +101,4 @@ export const getStoryblokRegion = (): "eu" | "us" => {
   return region === "us" ? "us" : "eu";
 };
 
-export { initStoryblok };
+export { createStoryblokClient };

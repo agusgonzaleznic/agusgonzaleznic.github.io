@@ -4,18 +4,18 @@ import { Card } from "@/components/ui/card";
 import * as LucideIcons from "lucide-react";
 
 interface StatItemProps {
-  blok: StatItemStoryblok;
+  block: StatItemStoryblok;
 }
 
-export const StatItem = ({ blok }: StatItemProps) => {
+export const StatItem = ({ block }: StatItemProps) => {
   // Get the icon component from lucide-react
-  const IconComponent = blok.icon
-    ? (LucideIcons[blok.icon as keyof typeof LucideIcons] as React.ElementType)
+  const IconComponent = block.icon
+    ? (LucideIcons[block.icon as keyof typeof LucideIcons] as React.ElementType)
     : null;
 
   return (
     <Card
-      {...editableProps(blok)}
+      {...editableProps(block)}
       className="p-6 hover-lift border-2 hover:border-accent/50 transition-all duration-300"
     >
       {IconComponent && (
@@ -25,11 +25,11 @@ export const StatItem = ({ blok }: StatItemProps) => {
           </div>
         </div>
       )}
-      <div className="text-3xl font-bold text-accent mb-2">{blok.value}</div>
-      <h4 className="text-lg font-bold mb-2">{blok.label}</h4>
-      {blok.description && (
+      <div className="text-3xl font-bold text-accent mb-2">{block.value}</div>
+      <h4 className="text-lg font-bold mb-2">{block.label}</h4>
+      {block.description && (
         <p className="text-sm text-muted-foreground leading-relaxed">
-          {blok.description}
+          {block.description}
         </p>
       )}
     </Card>

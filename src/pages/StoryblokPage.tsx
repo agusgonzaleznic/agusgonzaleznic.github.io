@@ -1,11 +1,6 @@
 import { useEffect, useState, type ComponentType, type ReactNode } from "react";
-import {
-  useStoryblokApi,
-  StoryblokComponent,
-  useStoryblokState,
-  type ISbStoryData,
-} from "@storyblok/react";
-import { initStoryblok } from "@/lib/storyblok";
+import { useStoryblokState, type Story } from "@storyblok/react";
+import { createStoryblokClient, StoryblokBlock } from "@/lib/storyblok";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { RichText } from "@/components/blog/RichText";
@@ -24,12 +19,11 @@ import Contact from "@/pages/Contact";
 import Links from "@/pages/Links";
 import Philosophy from "@/pages/Philosophy";
 
-// Initialise the Storyblok SDK (client + blok registry) HERE rather than in
-// main.tsx: this module is only ever reached via the lazily-imported /preview/*
-// route, and module-scope runs before the component's hooks, so useStoryblokApi
-// below always sees an initialised client. Keeping it out of main.tsx keeps the
-// SDK and all 15 block components off every other page's critical path.
-initStoryblok();
+// Create the Storyblok API client HERE rather than in main.tsx: this module is
+// only ever reached via the lazily-imported /preview/* route, so the SDK, the
+// client and all 15 block components (registered in @/lib/storyblok) stay off
+// every other page's critical path. Null when no access token is configured.
+const storyblokApi = createStoryblokClient();
 
 interface StoryblokPageProps {
   /** The story's full_slug, e.g. "blog/my-post" or "pages/philosophy". */
@@ -61,7 +55,7 @@ const Centered = ({ children }: { children: ReactNode }) => (
 
 // Render a live blog_post draft with the SAME RichText renderer + article
 // container the production /blog/:slug page uses, so the preview matches what
-// ships. Page stories render through <StoryblokComponent> (the blok registry)
+// ships. Page stories render through <StoryblokBlock> (the blok registry)
 // instead; see the dispatch in StoryblokPage below.
 const BlogPostPreview = ({ content }: { content: BlogPostContent }) => {
   const cover = content.cover_image?.filename ? content.cover_image : null;
@@ -112,7 +106,7 @@ const PAGE_WRAPPERS: Record<string, ComponentType<PagePreviewProps>> = {
 
 // Map a live (bridge-updated) `page` story to the PageContent shape the real
 // wrappers read via getPageContent; mirrors mapPage in scripts/lib.
-const pageContentFromStory = (story: ISbStoryData): PageContent => {
+const pageContentFromStory = (story: Story): PageContent => {
   const c = story.content as unknown as {
     seo_title?: string;
     seo_description?: string;
@@ -143,10 +137,9 @@ const pageContentFromStory = (story: ISbStoryData): PageContent => {
  * .env.development.local, loaded by `vite` in dev, never by a prod build.
  */
 export const StoryblokPage = ({ slug = "home" }: StoryblokPageProps) => {
-  const [initialStory, setInitialStory] = useState<ISbStoryData | null>(null);
+  const [initialStory, setInitialStory] = useState<Story | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const storyblokApi = useStoryblokApi();
 
   useEffect(() => {
     let cancelled = false;
@@ -160,9 +153,13 @@ export const StoryblokPage = ({ slug = "home" }: StoryblokPageProps) => {
       }
       try {
         setLoading(true);
-        const { data } = await storyblokApi.get(`cdn/stories/${slug}`, { version: "draft" });
+        const { data, error: apiError } = await storyblokApi.stories.get(slug, {
+          query: { version: "draft" },
+        });
+        // The client returns errors (a 404, a refused token) instead of throwing.
+        if (apiError || !data) throw apiError ?? new Error("empty response");
         if (!cancelled) {
-          setInitialStory(data.story);
+          setInitialStory(data.story as Story);
           setError(null);
         }
       } catch {
@@ -177,10 +174,7 @@ export const StoryblokPage = ({ slug = "home" }: StoryblokPageProps) => {
     return () => {
       cancelled = true;
     };
-  }, [slug, storyblokApi]);
-
-  // Bridge: live updates as content is edited in the Visual Editor.
-  const story = useStoryblokState(initialStory);
+  }, [slug]);
 
   if (loading) {
     return (
@@ -191,7 +185,7 @@ export const StoryblokPage = ({ slug = "home" }: StoryblokPageProps) => {
     );
   }
 
-  if (error || !story) {
+  if (error || !initialStory) {
     return (
       <Centered>
         <h1 className="text-2xl font-bold mb-4">Preview unavailable</h1>
@@ -202,6 +196,16 @@ export const StoryblokPage = ({ slug = "home" }: StoryblokPageProps) => {
       </Centered>
     );
   }
+
+  // Keyed by story so a new slug starts a fresh bridge subscription.
+  return <LivePreview key={initialStory.uuid ?? slug} initialStory={initialStory} />;
+};
+
+// useStoryblokState needs a loaded story, so it lives in this child, which
+// renders only once the draft is in. It subscribes to the bridge and returns
+// the latest story on every change in the Visual Editor.
+const LivePreview = ({ initialStory }: { initialStory: Story }) => {
+  const story = useStoryblokState(initialStory);
 
   const component = (story.content as unknown as { component?: string })?.component;
 
@@ -225,7 +229,7 @@ export const StoryblokPage = ({ slug = "home" }: StoryblokPageProps) => {
   // registry so something still renders.
   return (
     <Shell>
-      <StoryblokComponent blok={story.content} />
+      <StoryblokBlock block={story.content} />
     </Shell>
   );
 };
