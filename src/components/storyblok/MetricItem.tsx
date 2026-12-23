@@ -4,17 +4,17 @@ import { Card } from "@/components/ui/card";
 import * as LucideIcons from "lucide-react";
 
 interface MetricItemProps {
-  blok: MetricItemStoryblok;
+  block: MetricItemStoryblok;
 }
 
-export const MetricItem = ({ blok }: MetricItemProps) => {
-  const IconComponent = blok.icon
-    ? (LucideIcons[blok.icon as keyof typeof LucideIcons] as React.ElementType)
+export const MetricItem = ({ block }: MetricItemProps) => {
+  const IconComponent = block.icon
+    ? (LucideIcons[block.icon as keyof typeof LucideIcons] as React.ElementType)
     : null;
 
   return (
     <Card
-      {...editableProps(blok)}
+      {...editableProps(block)}
       className="p-6 hover-lift border-2 hover:border-accent/30 transition-all duration-300"
     >
       <div className="flex items-start gap-4">
@@ -24,11 +24,11 @@ export const MetricItem = ({ blok }: MetricItemProps) => {
           </div>
         )}
         <div className="flex-1">
-          <div className="text-3xl font-bold text-accent mb-1">{blok.value}</div>
-          <div className="text-sm font-medium text-foreground mb-2">{blok.label}</div>
-          {blok.description && (
+          <div className="text-3xl font-bold text-accent mb-1">{block.value}</div>
+          <div className="text-sm font-medium text-foreground mb-2">{block.label}</div>
+          {block.description && (
             <p className="text-xs text-muted-foreground leading-relaxed">
-              {blok.description}
+              {block.description}
             </p>
           )}
         </div>

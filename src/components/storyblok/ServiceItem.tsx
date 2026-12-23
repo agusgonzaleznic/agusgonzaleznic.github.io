@@ -7,16 +7,16 @@ import * as LucideIcons from "lucide-react";
 import { BOOKING_URL } from "@/lib/booking";
 
 interface ServiceItemProps {
-  blok: ServiceItemStoryblok;
+  block: ServiceItemStoryblok;
 }
 
-export const ServiceItem = ({ blok }: ServiceItemProps) => {
-  const IconComponent = blok.icon
-    ? (LucideIcons[blok.icon as keyof typeof LucideIcons] as React.ElementType)
+export const ServiceItem = ({ block }: ServiceItemProps) => {
+  const IconComponent = block.icon
+    ? (LucideIcons[block.icon as keyof typeof LucideIcons] as React.ElementType)
     : null;
 
   // Parse features from textarea (one per line)
-  const features = blok.features ? blok.features.split("\n").filter(f => f.trim()) : [];
+  const features = block.features ? block.features.split("\n").filter(f => f.trim()) : [];
 
   const handleCTA = () => {
     // Default booking link - can be made configurable via Storyblok if needed
@@ -25,14 +25,14 @@ export const ServiceItem = ({ blok }: ServiceItemProps) => {
 
   return (
     <Card
-      {...editableProps(blok)}
+      {...editableProps(block)}
       className={`p-8 hover-lift transition-all duration-300 ${
-        blok.is_highlighted
+        block.is_highlighted
           ? "border-2 border-accent shadow-accent relative"
           : "border-2 hover:border-accent/30"
       }`}
     >
-      {blok.is_highlighted && (
+      {block.is_highlighted && (
         <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-accent text-accent-foreground px-4 py-1 rounded-full text-sm font-medium">
           Most Popular
         </div>
@@ -44,10 +44,10 @@ export const ServiceItem = ({ blok }: ServiceItemProps) => {
         </div>
       )}
 
-      <h3 className="text-2xl font-bold mb-3">{blok.title}</h3>
+      <h3 className="text-2xl font-bold mb-3">{block.title}</h3>
 
       <p className="text-muted-foreground mb-6 leading-relaxed">
-        {blok.description}
+        {block.description}
       </p>
 
       {features.length > 0 && (
@@ -63,14 +63,14 @@ export const ServiceItem = ({ blok }: ServiceItemProps) => {
 
       <Button
         onClick={handleCTA}
-        variant={blok.is_highlighted ? "default" : "outline"}
+        variant={block.is_highlighted ? "default" : "outline"}
         className={`w-full group ${
-          blok.is_highlighted
+          block.is_highlighted
             ? "bg-accent hover:bg-accent-hover text-accent-foreground"
             : ""
         }`}
       >
-        {blok.cta_text || "Learn More"}
+        {block.cta_text || "Learn More"}
         <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
       </Button>
     </Card>

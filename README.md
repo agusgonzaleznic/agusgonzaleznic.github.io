@@ -216,14 +216,14 @@ To report a vulnerability, use the
 
 ## 🧰 Tech stack
 
-Versions are from `package.json` on `main` as of 14 November 2026.
+Versions are from `package.json` on `main` as of 23 December 2026.
 
 | Layer | What I use |
 |---|---|
 | Build | Vite 8, React 19, TypeScript 7 for the type check (SWC for the build) |
 | Styling | Tailwind CSS 4 with the config in `src/index.css`, shadcn/ui on Radix primitives, lucide-react icons |
 | Routing and head | React Router 7, react-helmet for per-route metadata |
-| Content | `@storyblok/react` 7, fetched at build time |
+| Content | Storyblok, fetched at build time by `scripts/lib/storyblok-fetch.mjs`; `@storyblok/react` 8 only for the dev-only Visual Editor preview |
 | i18n | Lingui 6 with `.po` catalogs, DeepL for machine translation |
 | Quality gates | ESLint 10, Husky with lint-staged on commit, Playwright 1 for the browser suite |
 | Dependencies | Dependabot, weekly, with a seven day wait on new releases |

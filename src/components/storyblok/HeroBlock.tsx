@@ -6,35 +6,35 @@ import { ArrowRight } from "lucide-react";
 import { scrollBehavior } from "@/lib/motion";
 
 interface HeroBlockProps {
-  blok: HeroBlockStoryblok;
+  block: HeroBlockStoryblok;
 }
 
-export const HeroBlock = ({ blok }: HeroBlockProps) => {
+export const HeroBlock = ({ block }: HeroBlockProps) => {
   const handlePrimaryCTA = () => {
-    if (blok.cta_url) {
-      if (blok.cta_url.startsWith("http")) {
-        window.open(blok.cta_url, "_blank");
+    if (block.cta_url) {
+      if (block.cta_url.startsWith("http")) {
+        window.open(block.cta_url, "_blank");
       } else {
-        window.location.href = blok.cta_url;
+        window.location.href = block.cta_url;
       }
     }
   };
 
   const handleSecondaryCTA = () => {
-    if (blok.secondary_cta_url) {
-      if (blok.secondary_cta_url.startsWith("#")) {
-        document.getElementById(blok.secondary_cta_url.slice(1))?.scrollIntoView({ behavior: scrollBehavior() });
-      } else if (blok.secondary_cta_url.startsWith("http")) {
-        window.open(blok.secondary_cta_url, "_blank");
+    if (block.secondary_cta_url) {
+      if (block.secondary_cta_url.startsWith("#")) {
+        document.getElementById(block.secondary_cta_url.slice(1))?.scrollIntoView({ behavior: scrollBehavior() });
+      } else if (block.secondary_cta_url.startsWith("http")) {
+        window.open(block.secondary_cta_url, "_blank");
       } else {
-        window.location.href = blok.secondary_cta_url;
+        window.location.href = block.secondary_cta_url;
       }
     }
   };
 
   return (
     <section
-      {...editableProps(blok)}
+      {...editableProps(block)}
       id="home"
       className="relative min-h-screen flex items-center justify-center overflow-hidden bg-linear-to-b/srgb from-background via-secondary/30 to-background"
     >
@@ -53,7 +53,7 @@ export const HeroBlock = ({ blok }: HeroBlockProps) => {
             className={`${SECTION_HEADER_MARGIN} flex items-center gap-3 text-xs md:text-sm font-medium uppercase tracking-wider text-muted-foreground animate-fade-in-up`}
           >
             <span className="h-0.5 w-8 shrink-0 bg-accent" aria-hidden="true" />
-            {blok.tagline}
+            {block.tagline}
           </p>
 
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -66,27 +66,27 @@ export const HeroBlock = ({ blok }: HeroBlockProps) => {
                     SVG, which only underlines the last line when the title wraps.
                     See .underline-squiggle. */}
                 <span className="underline-squiggle">
-                  <span className="text-gradient-accent">{blok.title}</span>
+                  <span className="text-gradient-accent">{block.title}</span>
                 </span>
               </h1>
 
               <div
                 className="text-fluid-lg text-muted-foreground leading-relaxed prose prose-slate max-w-none"
-                dangerouslySetInnerHTML={{ __html: blok.description }}
+                dangerouslySetInnerHTML={{ __html: block.description }}
               />
 
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                {blok.cta_text && blok.cta_url && (
+                {block.cta_text && block.cta_url && (
                   <Button
                     size="lg"
                     onClick={handlePrimaryCTA}
                     className="bg-accent hover:bg-accent-hover text-accent-foreground shadow-accent hover:shadow-lg transition-all duration-300 group"
                   >
-                    {blok.cta_text}
+                    {block.cta_text}
                     <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                   </Button>
                 )}
-                {blok.secondary_cta_text && blok.secondary_cta_url && (
+                {block.secondary_cta_text && block.secondary_cta_url && (
                   <Button
                     size="lg"
                     variant="outline"
@@ -95,13 +95,13 @@ export const HeroBlock = ({ blok }: HeroBlockProps) => {
                     // on the light surface this button hovers to.
                     className="border-2 hover:bg-secondary hover:text-secondary-foreground"
                   >
-                    {blok.secondary_cta_text}
+                    {block.secondary_cta_text}
                   </Button>
                 )}
               </div>
 
               <div className="pt-8 border-t border-border">
-                <p className="text-sm text-muted-foreground mb-3">Hi! I'm {blok.name}</p>
+                <p className="text-sm text-muted-foreground mb-3">Hi! I'm {block.name}</p>
               </div>
             </div>
 
@@ -114,8 +114,8 @@ export const HeroBlock = ({ blok }: HeroBlockProps) => {
                 {/* Image container */}
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl hover-lift">
                   <img
-                    src={blok.profile_image.filename}
-                    alt={blok.profile_image.alt || `${blok.name} - ${blok.title}`}
+                    src={block.profile_image.filename}
+                    alt={block.profile_image.alt || `${block.name} - ${block.title}`}
                     className="w-full h-full object-cover"
                     loading="eager"
                     width="512"
