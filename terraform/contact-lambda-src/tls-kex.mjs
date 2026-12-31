@@ -5,13 +5,13 @@
 // Each real call still gets what its own server picks: SES and GitHub pick
 // X25519 today.
 //
-// Why it exists: terraform sets OPENSSL_CONF=/dev/null on this function. The
-// nodejs22.x bootstrap otherwise points OpenSSL at its own openssl.cnf, whose
-// only setting is a Groups list without X25519MLKEM768, so every outbound TLS
-// connection was classical; AWS's comment in the bootstrap names /dev/null as
-// the opt-in. kex=X25519MLKEM768 in this line proves the override holds;
-// kex=X25519 means it no longer does. process.versions.openssl is 3.5 either
-// way, so it proves nothing and isn't logged.
+// Why it exists: the nodejs26.x runtime offers the post-quantum hybrid
+// X25519MLKEM768 by default, but nodejs22.x and nodejs24.x turn it off in the
+// openssl.cnf their bootstrap loads, so a runtime change can lose it silently.
+// kex=X25519MLKEM768 in this line proves it is on; kex=X25519 means it no
+// longer is. If that happens, OPENSSL_CONF=/dev/null in the function's
+// environment turns it back on. process.versions.openssl is 3.5 either way, so
+// it proves nothing and isn't logged.
 //
 // It never throws and never waits long: one GET, cut off after 1.5 s, and any
 // failure is logged by its error name. The same file sits in all three Lambda

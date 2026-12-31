@@ -166,7 +166,7 @@ jobs:
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '22' # match the Lambda runtime
+          node-version: '26' # match the Lambda runtime
 
       - name: Contact Lambda unit tests (10 anti-abuse controls)
         working-directory: terraform/contact-lambda-src
@@ -179,6 +179,11 @@ jobs:
       - name: Alert relay unit tests (last hop of the alerting chain)
         working-directory: terraform/alert-relay-src
         run: node --test
+
+      # Back to 22: the publication-gate code runs in the site build, not in Lambda.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
 
       # Explicit glob, not `node --test scripts/lib/`: the directory form treats
       # every .mjs in there as a test file and fails on the modules that are not.
