@@ -217,6 +217,9 @@ resource "aws_lambda_function" "alert_relay" {
       MAIL_FROM_NAME        = "agusgonzaleznic.com alerts"
       MAIL_TO               = local.contact_mail_to
       SES_CONFIGURATION_SET = aws_sesv2_configuration_set.contact.configuration_set_name
+      # Offers post-quantum key exchange on outbound TLS. SES, the relay's only
+      # call, still picks X25519. Why /dev/null: contact.tf.
+      OPENSSL_CONF = "/dev/null"
     }
   }
 

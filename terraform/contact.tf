@@ -247,6 +247,16 @@ resource "aws_lambda_function" "contact" {
       # configuration set" and still sends, so a rollback here degrades rather
       # than breaks.
       SES_CONFIGURATION_SET = aws_sesv2_configuration_set.contact.configuration_set_name
+      # Offers hybrid post-quantum key exchange (X25519MLKEM768) on every
+      # outbound TLS call; Turnstile, DynamoDB and SSM pick it, SES still picks
+      # X25519. Lambda sets AWS_LAMBDA_TLS_PROFILE=aws, which the nodejs26.x
+      # bootstrap maps to its commercial-2025 profile, whose Groups list has no
+      # post-quantum group. A preset OPENSSL_CONF makes the bootstrap skip that
+      # profile, and OpenSSL's defaults offer the hybrid group first. The public
+      # nodejs:26 image doesn't set the profile, so it can't show this: read the
+      # tls_kex line that tls-kex.mjs logs at each live cold start. The webhook
+      # and the alert relay set the same.
+      OPENSSL_CONF = "/dev/null"
     }
   }
 
