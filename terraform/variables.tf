@@ -82,7 +82,7 @@ variable "cloudflare_account_id" {
 # Reserved concurrency applied to BOTH site Lambdas (contact + storyblok
 # rebuild). null means no reservation: each function draws from the shared
 # account-wide unreserved pool. That is today's behaviour and null is a plan
-# no-op, since provider 5.100.0 plans a null here identically to omitting the
+# no-op, since the provider plans a null here identically to omitting the
 # argument (both resolve to -1, "unreserved"; measured, not assumed).
 #
 # PRECONDITION, not met today: AWS refuses any reservation that would leave the
