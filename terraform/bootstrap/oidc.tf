@@ -9,7 +9,7 @@
 # can be output for the AWS_TF_ROLE_ARN repo variable.
 module "github_oidc_provider" {
   source  = "terraform-module/github-oidc-provider/aws"
-  version = "2.2.2"
+  version = "2.3.0"
 
   create_oidc_provider = true
   create_oidc_role     = false
