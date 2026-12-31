@@ -2,8 +2,8 @@
 // Runs 10 anti-abuse controls IN ORDER (cheapest-first / fail-fast), then
 // emails the owner directly via SESv2.
 // ZERO npm deps: node:crypto, global fetch, @aws-sdk/client-{ssm,dynamodb,sesv2}
-// (all bundled in the nodejs22.x runtime, imported dynamically — verified on
-// nodejs22.x/arm64, not assumed).
+// (all bundled in the nodejs26.x runtime, imported dynamically — verified on
+// nodejs26.x/arm64, not assumed).
 //
 // Env contract (set by infra / terraform):
 //   TURNSTILE_SECRET_PARAM   SSM SecureString name holding the Turnstile secret

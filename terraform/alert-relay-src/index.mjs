@@ -18,7 +18,7 @@
 // retry of a failed Lambda invocation, plus its Errors metric and this log group.
 // A chain of watchers watching watchers would just move the same blind spot.
 //
-// ZERO npm deps: @aws-sdk/client-sesv2 ships in the nodejs22.x runtime.
+// ZERO npm deps: @aws-sdk/client-sesv2 ships in the nodejs26.x runtime.
 //
 // Env contract (set by terraform/observability.tf):
 //   MAIL_FROM               verified SES sender. PINNED by a ses:FromAddress

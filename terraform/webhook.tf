@@ -99,7 +99,7 @@ data "archive_file" "webhook" {
 resource "aws_lambda_function" "webhook" {
   function_name = local.webhook_function_name
   role          = aws_iam_role.webhook.arn
-  runtime       = "nodejs22.x"
+  runtime       = "nodejs26.x"
   handler       = "index.handler"
   architectures = ["arm64"]
 
@@ -136,9 +136,6 @@ resource "aws_lambda_function" "webhook" {
       WORKFLOW_FILE        = local.webhook_workflow_file
       SSM_URL_TOKEN_PARAM  = local.webhook_ssm_params.url_token
       SSM_GITHUB_PAT_PARAM = local.webhook_ssm_params.github_pat
-      # Offers post-quantum key exchange on outbound TLS: SSM picks it, GitHub
-      # still picks X25519. Why /dev/null: contact.tf.
-      OPENSSL_CONF = "/dev/null"
     }
   }
 

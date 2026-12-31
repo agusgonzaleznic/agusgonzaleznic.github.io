@@ -1,6 +1,6 @@
 // Storyblok webhook receiver: verifies a shared URL token, then dispatches the
 // GitHub Actions deploy workflow (with a queued-run debounce).
-// Zero npm deps: global fetch + @aws-sdk/client-ssm (bundled in nodejs22.x).
+// Zero npm deps: global fetch + @aws-sdk/client-ssm (bundled in nodejs26.x).
 
 import { createHash, timingSafeEqual } from "node:crypto";
 import { logKeyExchange } from "./tls-kex.mjs";
