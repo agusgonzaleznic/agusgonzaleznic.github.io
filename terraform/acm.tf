@@ -4,10 +4,10 @@
 
 module "acm" {
   source  = "terraform-aws-modules/acm/aws"
-  version = "~> 5.0"
+  version = "~> 6.0"
 
   domain_name = local.domain_name
-  zone_id     = module.route53.route53_zone_zone_id[local.domain_name]
+  zone_id     = module.route53.id
 
   subject_alternative_names = [
     "*.${local.domain_name}",
