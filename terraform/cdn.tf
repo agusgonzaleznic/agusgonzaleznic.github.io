@@ -4,7 +4,7 @@
 
 module "cloudfront" {
   source  = "terraform-aws-modules/cloudfront/aws"
-  version = "~> 4.0"
+  version = "~> 6.0"
 
   aliases             = [local.domain_name, "www.${local.domain_name}"]
   comment             = local.domain_name
@@ -54,7 +54,6 @@ module "cloudfront" {
       allowed_methods        = ["GET", "HEAD", "OPTIONS"]
       cached_methods         = ["GET", "HEAD"]
       compress               = true
-      use_forwarded_values   = false
 
       cache_policy_id            = aws_cloudfront_cache_policy.immutable_assets.id
       response_headers_policy_id = aws_cloudfront_response_headers_policy.immutable_assets.id
@@ -66,7 +65,6 @@ module "cloudfront" {
       allowed_methods        = ["GET", "HEAD", "OPTIONS"]
       cached_methods         = ["GET", "HEAD"]
       compress               = true
-      use_forwarded_values   = false
 
       cache_policy_id            = aws_cloudfront_cache_policy.immutable_assets.id
       response_headers_policy_id = aws_cloudfront_response_headers_policy.immutable_assets.id
@@ -82,7 +80,6 @@ module "cloudfront" {
       allowed_methods        = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
       cached_methods         = ["GET", "HEAD"]
       compress               = true
-      use_forwarded_values   = false
 
       cache_policy_id          = data.aws_cloudfront_cache_policy.caching_disabled.id
       origin_request_policy_id = aws_cloudfront_origin_request_policy.api.id
@@ -95,7 +92,6 @@ module "cloudfront" {
     allowed_methods        = ["GET", "HEAD", "OPTIONS"]
     cached_methods         = ["GET", "HEAD"]
     compress               = true
-    use_forwarded_values   = false
 
     # No origin request policy: CloudFront sends Host = origin domain name
     # (agusgonzaleznic.github.io) so it negotiates origin TLS against the valid
@@ -133,9 +129,15 @@ module "cloudfront" {
     minimum_protocol_version = "TLSv1.2_2021"
   }
 
-  geo_restriction = {
-    restriction_type = "none"
+  restrictions = {
+    geo_restriction = {
+      restriction_type = "none"
+    }
   }
+
+  # The module creates an access control for S3 origins unless this is empty.
+  # There is no S3 origin here; the contact Lambda's is in contact.tf.
+  origin_access_control = {}
 
   tags = local.tags
 }
