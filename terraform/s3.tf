@@ -4,7 +4,7 @@
 
 module "s3_main" {
   source  = "terraform-aws-modules/s3-bucket/aws"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   bucket = local.domain_name
 
@@ -53,7 +53,7 @@ module "s3_main" {
 
 module "s3_www" {
   source  = "terraform-aws-modules/s3-bucket/aws"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   bucket = "www.${local.domain_name}"
 

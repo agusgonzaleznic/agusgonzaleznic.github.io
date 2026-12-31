@@ -238,9 +238,7 @@ recur; this is the backstop of last resort.
    (`agusgonzaleznic-com-www-redirect`, imports the LIVE stage), then the
    distribution (`E33TSNW29S4RDQ`).
 5. S3 `agusgonzaleznic.com`: bucket, website config, SSE config, CORS,
-   public access block (all import by bucket name). Note: a
-   spurious SSE diff may appear because AWS now returns
-   `BlockedEncryptionTypes` which provider 5.100.0 does not know. There is
+   public access block (all import by bucket name). There is
    **no bucket policy** to import any more: `s3.tf` no longer attaches one
    (see the OAI note below), which is what took this step off the OAI
    dependency.
@@ -316,8 +314,9 @@ module has no changes, so routine merges still need exactly one approval.
 - Lambda resource-policy statement `UrlPolicyInvokeFunction` on
   `agusgonzaleznic-storyblok-rebuild` (`lambda:InvokeFunction`, principal `*`,
   condition `lambda:InvokedViaFunctionUrl=true`). Required since October 2025
-  for ALL function URLs; aws provider 5.100.0 cannot express it (no
-  `invoked_via_function_url` argument). See the comment in `webhook.tf` for
+  for ALL function URLs. It was added by CLI because provider 5 had no
+  `invoked_via_function_url` argument; provider 6 has it, but the statement
+  is not in Terraform yet. See the comment in `webhook.tf` for
   the exact re-apply command. Invisible to plans; re-run after any
   destroy/recreate of the function.
 
