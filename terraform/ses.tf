@@ -34,7 +34,7 @@ resource "aws_sesv2_email_identity" "main" {
 
 # Easy DKIM always returns exactly THREE tokens, so `count` is a static 3 even
 # though the token VALUES are unknown until apply. This is why these are
-# standalone records instead of entries in module.route53_records' `records`
+# standalone records instead of entries in module.route53's `records`
 # list: that module for_each's over the list, and a for_each whose KEYS derive
 # from unknown-at-plan values fails with "value depends on resource attributes
 # that cannot be determined until apply". Records created outside that list are
@@ -43,7 +43,7 @@ resource "aws_sesv2_email_identity" "main" {
 resource "aws_route53_record" "ses_dkim" {
   count = 3
 
-  zone_id = module.route53.route53_zone_zone_id[local.domain_name]
+  zone_id = module.route53.id
   name    = "${aws_sesv2_email_identity.main.dkim_signing_attributes[0].tokens[count.index]}._domainkey.${local.domain_name}"
   type    = "CNAME"
   ttl     = 300
