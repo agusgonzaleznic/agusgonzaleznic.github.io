@@ -65,7 +65,7 @@ The reasoning behind these choices is in [`docs/architecture.md`](docs/architect
 
 ## ⚡ Quick start
 
-You need Node.js 22, the version CI uses.
+You need Node.js 26, the version CI uses.
 
 ```bash
 git clone https://github.com/agusgonzaleznic/agusgonzaleznic.github.io.git
