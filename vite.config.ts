@@ -78,7 +78,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
                   name: "react-vendor",
                   test: /[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom)[\\/]/,
                 },
-                // No "storyblok" chunk: @storyblok/js lazy-imports its preview
+                // No "storyblok" chunk: @storyblok/live-preview lazy-imports its preview
                 // bridge, so Vite adds its preload helper to it, and a manual
                 // chunk would capture the helper and put the SDK on every page.
                 {

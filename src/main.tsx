@@ -5,10 +5,10 @@ import { localeFromPath } from "./i18n/locales";
 import { dynamicActivate } from "./i18n/i18n";
 import { loadLocalePages } from "./lib/pages";
 
-// NOTE: initStoryblok() is deliberately NOT called here. The Storyblok SDK and
-// its 15 registered block components are only needed by the /preview/* Visual
-// Editor route, which lazily imports StoryblokPage, and that module initialises
-// the SDK at its own module scope, before any of its hooks run. Initialising
+// NOTE: the Storyblok SDK is deliberately NOT imported here. It and its 15
+// registered block components are only needed by the /preview/* Visual Editor
+// route, which lazily imports StoryblokPage, and that module creates the API
+// client at its own module scope. Initialising it
 // eagerly here put @storyblok/react plus every block component into the entry
 // graph of all 85 prerendered pages for a code path the live site never takes
 // (the preview also requires VITE_STORYBLOK_ACCESS_TOKEN, which is dev-only).

@@ -4,13 +4,13 @@ import { Card } from "@/components/ui/card";
 import { Quote, Star } from "lucide-react";
 
 interface TestimonialItemProps {
-  blok: TestimonialItemStoryblok;
+  block: TestimonialItemStoryblok;
 }
 
-export const TestimonialItem = ({ blok }: TestimonialItemProps) => {
+export const TestimonialItem = ({ block }: TestimonialItemProps) => {
   return (
     <Card
-      {...editableProps(blok)}
+      {...editableProps(block)}
       className="p-8 hover-lift border-2 hover:border-accent/30 transition-all duration-300 relative"
     >
       {/* Quote icon */}
@@ -20,9 +20,9 @@ export const TestimonialItem = ({ blok }: TestimonialItemProps) => {
 
       <div className="pt-6">
         {/* Rating */}
-        {blok.rating && (
+        {block.rating && (
           <div className="flex gap-1 mb-4">
-            {Array.from({ length: blok.rating }).map((_, i) => (
+            {Array.from({ length: block.rating }).map((_, i) => (
               <Star
                 key={i}
                 className="w-4 h-4 text-accent fill-accent"
@@ -33,20 +33,20 @@ export const TestimonialItem = ({ blok }: TestimonialItemProps) => {
 
         {/* Quote */}
         <p className="text-foreground leading-relaxed mb-8 italic">
-          "{blok.quote}"
+          "{block.quote}"
         </p>
 
         {/* Author info */}
         <div className="flex items-center gap-4">
-          {blok.author_image ? (
+          {block.author_image ? (
             <img
-              src={blok.author_image.filename}
-              alt={blok.author_image.alt || blok.author_name}
+              src={block.author_image.filename}
+              alt={block.author_image.alt || block.author_name}
               className="w-12 h-12 rounded-full object-cover"
             />
           ) : (
             <div className="w-12 h-12 rounded-full bg-linear-to-br/srgb from-accent to-accent-hover flex items-center justify-center text-accent-foreground font-bold">
-              {blok.author_name
+              {block.author_name
                 .split(" ")
                 .map((n) => n[0])
                 .join("")
@@ -55,10 +55,10 @@ export const TestimonialItem = ({ blok }: TestimonialItemProps) => {
             </div>
           )}
           <div>
-            <p className="font-medium text-foreground">{blok.author_name}</p>
+            <p className="font-medium text-foreground">{block.author_name}</p>
             <p className="text-sm text-muted-foreground">
-              {blok.author_role}
-              {blok.author_company && ` • ${blok.author_company}`}
+              {block.author_role}
+              {block.author_company && ` • ${block.author_company}`}
             </p>
           </div>
         </div>

@@ -1,26 +1,26 @@
-import { StoryblokComponent } from "@storyblok/react";
+import { StoryblokBlock } from "@/lib/storyblok";
 import { editableProps } from "@/lib/storyblok-editable";
 import { Helmet } from "react-helmet";
 import { PageStoryblok } from "@/lib/types/storyblok";
 
 interface PageProps {
-  blok: PageStoryblok;
+  block: PageStoryblok;
 }
 
-export const Page = ({ blok }: PageProps) => {
+export const Page = ({ block }: PageProps) => {
   return (
-    <div {...editableProps(blok)}>
+    <div {...editableProps(block)}>
       {/* SEO metadata */}
-      {blok.seo_title && (
+      {block.seo_title && (
         <Helmet>
-          <title>{blok.seo_title}</title>
-          {blok.seo_description && (
-            <meta name="description" content={blok.seo_description} />
+          <title>{block.seo_title}</title>
+          {block.seo_description && (
+            <meta name="description" content={block.seo_description} />
           )}
-          {blok.og_image && (
+          {block.og_image && (
             <>
-              <meta property="og:image" content={blok.og_image.filename} />
-              <meta name="twitter:image" content={blok.og_image.filename} />
+              <meta property="og:image" content={block.og_image.filename} />
+              <meta name="twitter:image" content={block.og_image.filename} />
             </>
           )}
         </Helmet>
@@ -28,8 +28,8 @@ export const Page = ({ blok }: PageProps) => {
 
       {/* Render nested blocks */}
       <div className="min-h-screen">
-        {blok.body?.map((nestedBlok) => (
-          <StoryblokComponent blok={nestedBlok} key={nestedBlok._uid} />
+        {block.body?.map((nestedBlok) => (
+          <StoryblokBlock block={nestedBlok} key={nestedBlok._uid} />
         ))}
       </div>
     </div>

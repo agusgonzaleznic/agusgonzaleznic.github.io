@@ -267,7 +267,7 @@ export type AllStoryblokBlocks =
  * Generic props interface for Storyblok components
  */
 export interface StoryblokComponentProps<T extends StoryblokComponent> {
-  blok: T;
+  block: T;
 }
 
 /**
