@@ -163,11 +163,19 @@ resource "aws_lambda_permission" "webhook_url" {
 
 # Since October 2025, function URLs ALSO require lambda:InvokeFunction with
 # the Bool condition lambda:InvokedViaFunctionUrl=true, or every URL request
-# gets 403 AccessDeniedException before reaching the handler. Provider 5 had no
-# invoked_via_function_url argument on aws_lambda_permission, so that statement
-# is CLI-managed (invisible to TF's per-statement tracking; plans stay clean).
-# Provider 6 has the argument, so it can be imported into TF. Until then:
-#   aws lambda add-permission --function-name agusgonzaleznic-storyblok-rebuild \
-#     --statement-id UrlPolicyInvokeFunction --action lambda:InvokeFunction \
-#     --principal "*" --invoked-via-function-url --region us-east-1
-# (applied 2026-07-05; delete/recreate of the function requires re-running it)
+# gets 403 AccessDeniedException before reaching the handler. The statement was
+# added by CLI on 2026-07-05, because provider 5 had no argument for that
+# condition, so the import block adopts it as it is. Every argument here forces
+# a replacement, and a replacement takes the webhook down for a moment.
+import {
+  to = aws_lambda_permission.webhook_url_invoke
+  id = "agusgonzaleznic-storyblok-rebuild/UrlPolicyInvokeFunction"
+}
+
+resource "aws_lambda_permission" "webhook_url_invoke" {
+  statement_id             = "UrlPolicyInvokeFunction"
+  action                   = "lambda:InvokeFunction"
+  function_name            = aws_lambda_function.webhook.function_name
+  principal                = "*"
+  invoked_via_function_url = true
+}

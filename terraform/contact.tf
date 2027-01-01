@@ -296,9 +296,9 @@ resource "aws_lambda_permission" "contact_cloudfront" {
 
 # Since October 2025, invoking a Function URL ALSO requires lambda:InvokeFunction
 # (not just lambda:InvokeFunctionUrl), or CloudFront gets 403 AccessDenied before
-# the request reaches the handler. Unlike webhook.tf (auth NONE, needs a Bool
-# condition the provider can't express, hence CLI-managed), this URL is AWS_IAM
-# via OAC and the plain statement below is expressible in TF. See the AWS
+# the request reaches the handler. Unlike webhook.tf (auth NONE, which needs the
+# InvokedViaFunctionUrl condition), this URL is AWS_IAM via OAC and the plain
+# statement below is enough. See the AWS
 # "restricting access to a Lambda function URL" doc, which shows BOTH grants.
 resource "aws_lambda_permission" "contact_cloudfront_invoke" {
   statement_id  = "AllowCloudFrontInvokeFunction"
